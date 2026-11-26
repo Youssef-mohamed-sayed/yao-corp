@@ -9,31 +9,32 @@ FLAG = os.environ.get("FLAG", "YAO{z44dy_th3_b1g_b0ss}")
 
 # username -> (password, display name, role, profile bullets)
 USERS = {
-    "el-batta": ("el-batta123", "el-batta", "Operations Assistant", [
+    "sasa": ("sasa123", "sasa", "Help Desk", [
         "Joined YaoCorp in 2024",
-        "Nickname at work: hanklees' little helper",
-        "Sits next to the IT desk, right beside El-7anklees (everyone calls him hanklees)",
+        "Answers every ticket within five minutes (allegedly)",
+        "Sits right next to the IT admin, Rmdn (everyone knows him as rmdn)",
     ]),
-    "el-7anklees": ("hanklees2024", "El-7anklees", "Head of IT", [
+    "rmdn": ("rmdn2024", "Rmdn", "IT Admin", [
         "Company: yaocorp",
         "Lucky number: 77",
-        "Reports directly to Rmdn (Deputy CEO)",
+        "Manages access for the whole company, including guai",
         "Motto: have you tried turning it off and on again?",
     ]),
-    "rmdn": ("yaocorp@77", "Rmdn", "Deputy CEO", [
+    "guai": ("yaocorp@77", "guai", "Systems Lead (root privileges)", [
         "Boss: Zaady",
         "Company founded: 2024",
         "Company: yaocorp",
+        "Has root privileges, but not the boss",
         "Has access to the Executive Portal",
     ]),
 }
 EXEC_USER, EXEC_PASS = "zaady", "Zaady@yaocorp2024"
 
 TEAM = [
-    ("Z", "Zaady", "Chief Executive Officer", "Founder of YaoCorp. Big-picture person."),
-    ("R", "Rmdn", "Deputy CEO", "Runs day-to-day operations and keeps everything on schedule."),
-    ("H", "El-7anklees", "Head of IT", "Keeps our systems running. Known for fast fixes and long coffee breaks."),
-    ("B", "el-batta", "Operations Assistant", "Handles orders, schedules and everything in between."),
+    ("0", "Zaady (0ni)", "Chief Executive Officer", "Founder of YaoCorp. Big-picture person."),
+    ("G", "guai", "Systems Lead", "Holds the keys to our infrastructure. Reports to the CEO."),
+    ("R", "Rmdn", "IT Admin", "Keeps our systems running. Known for fast fixes and long coffee breaks."),
+    ("S", "sasa", "Help Desk", "First line of support for the whole team."),
 ]
 JOBS = [
     ("Logistics Coordinator", "Cairo / Hybrid"),
@@ -86,7 +87,7 @@ def profile():
     if u not in USERS:
         return redirect(url_for("portal"))
     _, name, role, bullets = USERS[u]
-    return render_template("profile.html", name=name, role=role, bullets=bullets, is_rmdn=(u == "rmdn"))
+    return render_template("profile.html", name=name, role=role, bullets=bullets, is_rmdn=(u == "guai"))
 
 
 @app.route("/exec", methods=["GET", "POST"])
