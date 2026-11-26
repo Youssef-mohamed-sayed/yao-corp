@@ -2,12 +2,15 @@
 {% block title %}Team{% endblock %}
 {% block body %}
 <section>
-  <div class="label">// Team</div>
-  <h2>Our leadership</h2>
-  <p class="sub">The people behind YaoCorp.</p>
+  <div class="label">// Employee directory</div>
+  <h2>Our people</h2>
+  <p class="sub">The small team behind YaoCorp. Say hi in public; we are friendly.</p>
   <div class="grid">
-    {% for initial, name, role, bio in team %}
-    <div class="box"><div class="avatar">{{ initial }}</div><h3>{{ name }}</h3><p><b>{{ role }}</b><br>{{ bio }}</p></div>
+    {% for initial, name, role, bio, handle in team %}
+    <div class="box"><div class="avatar">{{ initial }}</div><h3>{{ name }}</h3>
+      <p><b>{{ role }}</b><br>{{ bio }}</p>
+      {% if handle %}<p class="sm" style="margin-top:12px;color:#9a9a9a;font-size:12px;letter-spacing:1px">ONLINE: <b style="color:#fff">{{ handle }}</b><br>FIND ME ON <a href="/knownet" style="color:var(--red)">KNOWNET</a></p>{% endif %}
+    </div>
     {% endfor %}
   </div>
 </section>

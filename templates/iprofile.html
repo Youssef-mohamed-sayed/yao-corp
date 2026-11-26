@@ -1,0 +1,13 @@
+{% extends 'ibase.html' %}
+{% block title %}Profile: {{ a.user }}{% endblock %}
+{% block body %}
+<div class="ipage"><div class="wide">
+  <div class="label">// profile / {{ a.user }}</div>
+  <div style="display:flex;gap:24px;align-items:center"><div class="avatar" style="width:84px;height:84px;font-size:40px">{{ a.user[0]|upper }}</div>
+  <div><h2 style="margin:0">{{ a.name }}</h2><p class="sub" style="margin:2px 0">{{ a.title }} <span class="pill">{{ a.role }}</span></p></div></div>
+  <div class="panel" style="margin-top:30px">
+    <ul><li>Username: {{ a.user }}</li><li>Role: {{ a.role }}</li><li>Company: YaoCorp</li>{% if a.created_by %}<li>Provisioned by: {{ a.created_by }}</li>{% endif %}</ul>
+    {% if flag %}<div class="label" style="margin-top:24px">// secret note</div><p class="flag">{{ flag }}</p>{% endif %}
+  </div>
+</div></div>
+{% endblock %}

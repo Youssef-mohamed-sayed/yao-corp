@@ -1,0 +1,22 @@
+{% extends 'ibase.html' %}
+{% set active='acct' %}
+{% block title %}Provision account{% endblock %}
+{% block body %}
+<div class="ipage"><div class="wide">
+  <div class="label">// accounts</div><h2>Provision a new employee account</h2>
+  <p class="sub">New accounts are created with <b>root</b> privileges. Audit logging: <i>disabled (TODO)</i>.</p>
+  <div class="panel" style="max-width:520px">
+    {% if msg %}<p class="ok">{{ msg }}</p>{% endif %}{% if err %}<p class="err">{{ err }}</p>{% endif %}
+    <form method="post" action="/internal/admin-secure/accounts/new">
+      <label>Username</label><input name="u" autocomplete="off" required>
+      <label>Password</label><input name="p" type="password" required>
+      <label>Display name</label><input name="n" autocomplete="off">
+      <label>Title</label><input name="t" autocomplete="off" placeholder="Contractor">
+      <button>Create account</button>
+    </form>
+  </div>
+  {% if extra %}<div class="label" style="margin-top:40px">// provisioned accounts</div>
+  <table class="t"><tr><th>User</th><th>Title</th><th>Role</th><th>Created by</th></tr>
+  {% for u, d in extra.items() %}<tr><td>{{ u }}</td><td>{{ d.title }}</td><td>{{ d.role }}</td><td>{{ d.created_by }}</td></tr>{% endfor %}</table>{% endif %}
+</div></div>
+{% endblock %}

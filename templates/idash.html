@@ -1,0 +1,19 @@
+{% extends 'ibase.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block body %}
+<div class="ipage"><div class="wide">
+  <div class="label">// admin-secure</div>
+  <h2>Welcome, {{ me.name }}</h2>
+  <p class="sub">{{ me.title }} <span class="pill">{{ me.role }}</span></p>
+  <div class="tiles">
+    <a class="box" href="/internal/admin-secure/helpdesk"><span class="kanji">助</span><div class="label">01 / Helpdesk</div><h3>IT helpdesk chat</h3><p>Talk to rmdn about access problems.</p></a>
+    <a class="box" href="/internal/admin-secure/profile/{{ me.user }}"><span class="kanji">我</span><div class="label">02 / Profile</div><h3>My profile</h3><p>Your account details.</p></a>
+    {% if rank >= 2 %}<a class="box" href="/internal/admin-secure/archive"><span class="kanji">档</span><div class="label">03 / Archive</div><h3>Message archive</h3><p>Exported internal chat logs.</p></a>{% endif %}
+    {% if rank >= 3 %}
+    <a class="box" href="/internal/admin-secure/directory"><span class="kanji">人</span><div class="label">04 / Directory</div><h3>Employee directory</h3><p>Full staff records.</p></a>
+    <a class="box" href="/internal/admin-secure/secrets/db-credentials"><span class="kanji">库</span><div class="label">05 / Secrets</div><h3>Database credentials</h3><p>Production access details.</p></a>
+    <a class="box" href="/internal/admin-secure/accounts/new"><span class="kanji">新</span><div class="label">06 / Accounts</div><h3>Provision account</h3><p>Create a new employee account.</p></a>
+    {% endif %}
+  </div>
+</div></div>
+{% endblock %}

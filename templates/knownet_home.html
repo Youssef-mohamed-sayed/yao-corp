@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}KnowNet{% endblock %}
+{% block body %}
+<section>
+  <div class="label">// KnowNet (fictional professional network)</div>
+  <h2>KnowNet</h2>
+  <p class="sub">Find people by their handle.</p>
+  <div class="login" style="margin:0">
+    <form method="get" action="/knownet">
+      <label>Handle</label><input name="q" value="{{ q }}" placeholder="e.g. somebody" autofocus autocomplete="off">
+      <button>Search</button>
+    </form>
+    {% if miss %}<p class="err" style="margin-top:16px">No member with handle "{{ q }}".</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'ibase.html' %}
+{% set active='arch' %}
+{% block title %}Archive{% endblock %}
+{% block body %}
+<div class="ipage"><div class="wide">
+  <div class="label">// archive</div><h2>Message archive</h2><p class="sub">Exported internal chat logs. Admin access.</p>
+  <div class="panel">
+  {% for f in files %}<div class="job"><div><h3>{{ f }}</h3><p>DM export</p></div><a href="/internal/admin-secure/archive/{{ f }}">OPEN &rarr;</a></div>{% endfor %}
+  </div>
+</div></div>
+{% endblock %}

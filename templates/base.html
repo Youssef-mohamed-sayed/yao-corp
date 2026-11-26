@@ -9,20 +9,20 @@
 <style>{% include 'style.css' %}</style>
 </head>
 <body>
-<nav>
+{% block nav %}<nav>
   <a class="brand" href="/">{% include 'logo.svg' %}YAOCORP</a>
   <div class="links">
-    {% for href, label in [('/', 'Home'), ('/about', 'About'), ('/services', 'Services'), ('/team', 'Team'), ('/careers', 'Careers'), ('/contact', 'Contact')] %}
+    {% for href, label in [('/', 'Home'), ('/about', 'About'), ('/services', 'Services'), ('/team', 'Team'), ('/careers', 'Careers'), ('/contact', 'Contact'), ('/public', 'Platform')] %}
       <a href="{{ href }}"{% if active == href %} class="on"{% endif %}>{{ label }}</a>
     {% endfor %}
-    <a class="btn red" href="/portal">Employee Portal</a>
+    <a class="btn red" href="/public/login">Platform Login</a>
   </div>
-</nav>
+</nav>{% endblock %}
 {% block body %}{% endblock %}
 <div class="strip">{% for i in range(4) %}<span>YAOCORP</span><span>物流</span><span>云</span><span>自动</span>{% endfor %}</div>
 <footer>
   <span>&copy; 2024 YAOCORP LTD. ALL RIGHTS RESERVED.</span>
-  <span><a href="/about">ABOUT</a><a href="/contact">CONTACT</a><a href="/portal">EMPLOYEE PORTAL</a></span>
+  <span><a href="/about">ABOUT</a><a href="/contact">CONTACT</a><a href="/public/login">PLATFORM LOGIN</a><a href="/knownet">KNOWNET</a></span>
 </footer>
 </body>
 </html>

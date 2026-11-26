@@ -1,0 +1,9 @@
+{% extends 'ibase.html' %}
+{% block title %}Denied{% endblock %}
+{% block body %}
+<div class="ipage"><div class="wide"><div class="panel">
+  <div class="label">// 403</div><h2>Access denied</h2>
+  <p class="sub">Your role (<b>{{ me.role }}</b>) does not allow this page.</p>
+  <a class="cta" href="/internal/admin-secure" style="margin:0">Back to dashboard</a>
+</div></div></div>
+{% endblock %}

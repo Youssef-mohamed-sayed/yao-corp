@@ -1,0 +1,10 @@
+{% extends 'ibase.html' %}
+{% set active='dir' %}
+{% block title %}Directory{% endblock %}
+{% block body %}
+<div class="ipage"><div class="wide">
+  <div class="label">// directory</div><h2>Employee directory</h2><p class="sub">Confidential. All data is fictional.</p>
+  <div class="panel" style="overflow-x:auto"><table class="t"><tr>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr>
+  {% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Customer Platform{% endblock %}
+{% block body %}
+<section>
+  <div class="label">[ 01 / CUSTOMER PLATFORM ]</div>
+  <h2>YaoCorp Platform</h2>
+  <p class="sub">Track shipments, manage cloud services and open support requests. For customers.</p>
+  <div class="grid">
+    <div class="box"><span class="kanji">物流</span><h3>Track a shipment</h3>
+      <form method="get" action="/public"><label>Tracking number</label><input name="t" placeholder="YAO-000000"></form>
+      <p class="sm" style="font-size:12px;color:#9a9a9a">No shipment found for that number.</p></div>
+    <div class="box"><span class="kanji">云</span><h3>Cloud console</h3><p>Servers, backups and monitoring for your account.</p><a class="cta" href="/public/login" style="margin-bottom:0">Customer login &rarr;</a></div>
+    <div class="box"><span class="kanji">自动</span><h3>Support</h3><p>Open a ticket and our help desk will pick it up. Customer accounts only.</p></div>
+  </div>
+</section>
+{% endblock %}

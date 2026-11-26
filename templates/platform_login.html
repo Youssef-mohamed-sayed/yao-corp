@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Platform Login{% endblock %}
+{% block body %}
+<div class="login">
+  <h1>Platform Login</h1>
+  <p class="sm" style="color:#9a9a9a;font-size:12px">YaoCorp customer platform. Customers only.</p>
+  {% if err %}<p class="err">{{ err }}</p>{% endif %}
+  <form method="post" action="/public/login">
+    <label>Username</label><input name="u" autofocus autocomplete="off">
+    <label>Password</label><input name="p" type="password">
+    <button>Sign in</button>
+  </form>
+</div>
+{% endblock %}
