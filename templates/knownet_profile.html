@@ -6,20 +6,20 @@
   <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
     <div class="avatar" style="width:96px;height:96px;font-size:44px">{{ p.name[0] }}</div>
     <div><h2 style="margin:0">{{ p.name }}</h2><p class="sub" style="margin:4px 0">{{ p.headline }}</p>
-    <p class="sm" style="color:#9a9a9a;font-size:12px;letter-spacing:1px;margin:0">{{ p.location }} &middot; @{{ handle }}</p></div>
+    <p class="sm" style="color:#9a9a9a;font-size:12px;letter-spacing:1px;margin:0">{% if p.location %}{{ p.location }} &middot; {% endif %}@{{ handle }}</p></div>
   </div>
 </section>
 <section>
   <div class="grid">
     <div class="box"><div class="label">About</div><p>{{ p.about }}</p>
       <p class="sm" style="margin-top:14px;font-size:12px;letter-spacing:1px;color:#9a9a9a">BORN: <b style="color:#fff">{{ p.dob }}</b></p></div>
-    <div class="box"><div class="label">Experience</div>{% for r, c, d in p.experience %}<p><b style="color:#fff">{{ r }}</b><br>{{ c }} &middot; {{ d }}</p>{% endfor %}</div>
+    <div class="box"><div class="label">Experience</div>{% for r, c, d in p.experience %}<p><b style="color:#fff">{{ r }}</b><br>{{ c }}{% if d %} &middot; {{ d }}{% endif %}</p>{% endfor %}</div>
     <div class="box"><div class="label">Education</div>{% for s, d in p.education %}<p><b style="color:#fff">{{ s }}</b><br>{{ d }}</p>{% endfor %}</div>
-    <div class="box"><div class="label">Skills</div><p>{{ p.skills|join(' / ') }}</p></div>
+    {% if p.skills %}<div class="box"><div class="label">Skills</div><p>{{ p.skills|join(' / ') }}</p></div>{% endif %}
   </div>
 </section>
-<section>
+{% if p.posts %}<section>
   <div class="label">// Recent posts</div>
   {% for t in p.posts %}<div class="job"><div><p style="color:#ddd;margin:0">{{ t }}</p></div></div>{% endfor %}
-</section>
+</section>{% endif %}
 {% endblock %}

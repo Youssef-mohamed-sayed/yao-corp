@@ -110,7 +110,7 @@ STAFF = [
     ("oni", "0xA 0n1", "Infrastructure Lead", "Runs the servers and the bills. Root on everything.", None),
     ("guai", "0x9 G4u1", "Systems Lead", "Holds the keys to our infrastructure. Old friend of 0n1.", None),
     ("rmdn", "0x8 Fu", "IT Admin", "Keeps our systems running. Fast fixes, long coffee breaks.", None),
-    ("7h3kn0w3r", "0x6 M4st3r", "Help Desk", "First line of support for the whole team. Gamer in his spare time.", "7h3kn0w3r"),
+    ("7h3kn0w3r", "0x6 M4st3r", "Help Desk", "First line of support for the whole team.", "7h3kn0w3r"),
 ]
 JOBS = [
     ("Logistics Coordinator", "Cairo / Hybrid"),
@@ -122,21 +122,14 @@ JOBS = [
 KNOWNET = {
     "7h3kn0w3r": {
         "name": "Mostafa Mahmoud",
-        "headline": "Help Desk @ YaoCorp | Gamer | Tea addict",
-        "location": "Cairo, Egypt",
+        "headline": "Help Desk @ YaoCorp | Coffee addict",
+        "location": "",
         "dob": "01 June 2005",
-        "about": "Fourth-year-of-life-online kind of person. I fix printers by day and "
-                 "lose at ranked games by night. Handle is the same everywhere: 7h3kn0w3r.",
-        "experience": [
-            ("Help Desk Associate", "YaoCorp", "2024 - present"),
-            ("Intern, Customer Support", "Nile Parcel Co. (fictional)", "2023"),
-        ],
-        "education": [("Cairo Technical Institute (fictional)", "Diploma, IT Support, 2023")],
-        "skills": ["Ticketing", "Windows support", "Patience", "Tea"],
-        "posts": [
-            "Day 1 at YaoCorp. The IT admin rmdn already stole my chair.",
-            "Turned 19 today. Cake was a spreadsheet. 01/06 forever.",
-        ],
+        "about": "Help desk @ YaoCorp. Handle is the same everywhere: 7h3kn0w3r.",
+        "experience": [("Help Desk", "YaoCorp", "")],
+        "education": [("Luxor University", "Faculty of Computers and Artificial Intelligence")],
+        "skills": [],
+        "posts": [],
     }
 }
 
