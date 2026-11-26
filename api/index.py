@@ -354,15 +354,19 @@ def helpdesk(me):
 @app.post("/internal/admin-secure/helpdesk/send")
 @need("helpdesk")
 def helpdesk_send(me):
-    msg = (request.get_json(silent=True) or {}).get("message", "")[:500].strip()
+    is_json = request.is_json
+    data = request.get_json(silent=True) if is_json else request.form
+    msg = ((data or {}).get("message", "") or "")[:500].strip()
     if not msg:
-        return jsonify(error="empty"), 400
+        return (jsonify(error="empty"), 400) if is_json else redirect(url_for("helpdesk"))
     st = session.get("npc", {})
     reply = rmdn_reply(st, msg)
     session["npc"] = st
     hist = session.get("chat", [])
     hist += [["you", msg], ["rmdn", reply]]
     session["chat"] = hist[-40:]
+    if not is_json:
+        return redirect(url_for("helpdesk"))
     return jsonify(reply=reply)
 
 
