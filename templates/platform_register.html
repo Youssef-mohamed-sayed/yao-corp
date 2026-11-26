@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Create Account{% endblock %}
+{% block body %}
+<div class="login">
+  <h1>Create Account</h1>
+  <p class="sm" style="color:#9a9a9a;font-size:12px">YaoCorp customer platform. Track shipments, invoices and support tickets.</p>
+  {% if err %}<p class="err">{{ err }}</p>{% endif %}
+  {% if ok %}<p class="okmsg">{{ ok }}</p>{% endif %}
+  <form method="post" action="/public/register">
+    <div class="row2"><div><label>First name</label><input name="fn" autocomplete="off"></div><div><label>Last name</label><input name="ln" autocomplete="off"></div></div>
+    <label>Email</label><input name="e" type="email" autocomplete="off">
+    <label>Username</label><input name="u" autocomplete="off">
+    <label>Password</label><input name="p" type="password">
+    <label>Confirm password</label><input name="p2" type="password">
+    <button>Create account</button>
+  </form>
+  <p class="alt">Already registered? <a href="/public/login">Sign in</a></p>
+</div>
+{% endblock %}

@@ -162,6 +162,22 @@ def platform_login():
     return render_template("platform_login.html", active="/public", err=err), (401 if err else 200)
 
 
+@app.route("/public/register", methods=["GET", "POST"])
+def platform_register():
+    err = ok = None
+    if request.method == "POST":
+        f = request.form
+        if not all(f.get(k, "").strip() for k in ("fn", "ln", "e", "u", "p")):
+            err = "Please fill in all fields."
+        elif f.get("p") != f.get("p2"):
+            err = "Passwords do not match."
+        elif len(f.get("p", "")) < 8:
+            err = "Password must be at least 8 characters."
+        else:
+            err = "Registration is temporarily limited to existing customers. Contact support."
+    return render_template("platform_register.html", err=err, ok=ok), (400 if err else 200)
+
+
 @app.get("/knownet")
 def knownet_home():
     q = request.args.get("q", "").strip().lstrip("@").lower()
@@ -212,6 +228,18 @@ def internal_login():
             return redirect(url_for("admin_dash"))
         err = "Access denied"
     return render_template("ilogin.html", err=err), (401 if err else 200)
+
+
+@app.route("/internal/register", methods=["GET", "POST"])
+def internal_register():
+    err = ok = None
+    if request.method == "POST":
+        f = request.form
+        if not all(f.get(k, "").strip() for k in ("n", "e", "m", "r")):
+            err = "Please fill in all fields."
+        else:
+            ok = "Request received. IT will review it and email you. (Nothing is created automatically.)"
+    return render_template("iregister.html", err=err, ok=ok), (400 if err else 200)
 
 
 @app.get("/internal/logout")
