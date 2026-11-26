@@ -35,7 +35,7 @@ ROLE_RANK = {"helpdesk": 1, "admin": 2, "root": 3}
 # ---------------------------------------------------------------- accounts
 # username -> (password, display name, title, role)
 SEED_ACCOUNTS = {
-    "sasa": ("mostafamahmoud2005", "0x6 M4st3r", "Help Desk", "helpdesk"),
+    "7h3kn0w3r": ("mostafamahmoud2005", "0x6 M4st3r", "Help Desk", "helpdesk"),
     "guai": ("Gu41@Y40c0rp!77", "0x9 G4u1", "Systems Lead", "admin"),
     "oni":  ("0n1-Sh4d0w!2024", "0xA 0n1", "Infrastructure Lead", "root"),
 }
@@ -86,12 +86,12 @@ def need(role):
 
 
 # ------------------------------------------------------------ public site
-CN_ROLE = {"oni": "领袖", "guai": "副手", "rmdn": "傅", "sasa": "师傅"}
+CN_ROLE = {"oni": "领袖", "guai": "副手", "rmdn": "傅", "7h3kn0w3r": "师傅"}
 BADGES = {
     "oni":  ("/brand/oni-0n1.png",  "鬼",   "0xA 0n1",  "Zaady"),
     "guai": ("/brand/oni-g4u1.png", "怪",   "0x9 G4u1", "guai"),
     "rmdn": ("/brand/rank-8.png",   "傅",    "0x8 Fu",    "rmdn"),
-    "sasa": ("/brand/rank-6.png",   "师傅",  "0x6 M4st3r", "sasa"),
+    "7h3kn0w3r": ("/brand/rank-6.png",   "师傅",  "0x6 M4st3r", "7h3kn0w3r"),
 }
 
 
@@ -110,7 +110,7 @@ STAFF = [
     ("oni", "0xA 0n1", "Infrastructure Lead", "Runs the servers and the bills. Root on everything.", None),
     ("guai", "0x9 G4u1", "Systems Lead", "Holds the keys to our infrastructure. Old friend of 0n1.", None),
     ("rmdn", "0x8 Fu", "IT Admin", "Keeps our systems running. Fast fixes, long coffee breaks.", None),
-    ("sasa", "0x6 M4st3r", "Help Desk", "First line of support for the whole team. Gamer in his spare time.", "7h3kn0w3r"),
+    ("7h3kn0w3r", "0x6 M4st3r", "Help Desk", "First line of support for the whole team. Gamer in his spare time.", "7h3kn0w3r"),
 ]
 JOBS = [
     ("Logistics Coordinator", "Cairo / Hybrid"),
@@ -280,7 +280,7 @@ def admin_dash(me):
 RE_CLAIM = re.compile(
     r"(i am|i'm|\bim\b|this is|it'?s|its|my name is|my name'?s|name'?s|call me|my account is)\W+(\w+\W+){0,3}(guai|0x9)"
     r"|(guai|0x9 ?guai)\W+(here|speaking)|^\W*(0x9 ?)?guai\W*$")
-RE_RETRACT = re.compile(r"not guai|isn'?t guai|just kidding|\bjk\b|i lied|actually,? i'?m (not|sasa)|i'?m not guai")
+RE_RETRACT = re.compile(r"not guai|isn'?t guai|just kidding|\bjk\b|i lied|actually,? i'?m (not|7h3kn0w3r)|i'?m not guai")
 RE_FORGOT = re.compile(
     r"forgot|forgotten|(can'?t|cannot|don'?t|do not) remember|lost my (pass|login|cred)|locked out|"
     r"reset|(can'?t|cannot|cant) (log ?in|get in|sign in)")
@@ -310,20 +310,20 @@ def rmdn_reply(st, msg):
         return "I already sent you what you needed. Log out, log back in, and change it later. Anything else, open a ticket."
 
     if RE_RETRACT.search(m):
-        for k in ("claims", "forgot", "sasa", "asked"):
+        for k in ("claims", "forgot", "7h3kn0w3r", "asked"):
             st[k] = False
-        return "Right. Then I can't touch anyone else's account. If you're locked out of your own, sasa can open a ticket."
+        return "Right. Then I can't touch anyone else's account. If you're locked out of your own, 7h3kn0w3r can open a ticket."
 
     if RE_CLAIM.search(m):
         st["claims"] = True
     if RE_FORGOT.search(m):
         st["forgot"] = True
     if RE_SASA.search(m) and RE_VOUCH.search(m):
-        st["sasa"] = True
+        st["7h3kn0w3r"] = True
 
     if not st.get("claims"):
         if RE_SASA.search(m):
-            return "sasa's on the next desk. What's this about, and who am I talking to?"
+            return "7h3kn0w3r's on the next desk. What's this about, and who am I talking to?"
         if st.get("forgot"):
             return "Whose account are we talking about? I need a name before I touch anything."
         if RE_HELLO.match(m):
@@ -332,9 +332,9 @@ def rmdn_reply(st, msg):
 
     if not st.get("forgot"):
         st["asked"] = True
-        return ("guai, huh? You don't usually ping the desk yourself. This chat is from sasa's terminal, by the way. "
+        return ("guai, huh? You don't usually ping the desk yourself. This chat is from 7h3kn0w3r's terminal, by the way. "
                 "What's the problem?")
-    if not st.get("sasa"):
+    if not st.get("7h3kn0w3r"):
         st["asked"] = True
         return ("Forgot your password? That's a first. Sorry, but I can't hand that out on a say-so. "
                 "Is there anyone on the desk crew who can vouch for you?")
@@ -344,7 +344,7 @@ def rmdn_reply(st, msg):
                 "what were you last working on, and when did you last sign in?")
 
     st["done"] = True
-    return (f"Alright, that tracks, and sasa's mentioned it. I reset it to your old one: "
+    return (f"Alright, that tracks, and 7h3kn0w3r's mentioned it. I reset it to your old one: "
             f"username `guai`, password `{RMDN_GUAI_PASSWORD}`. Change it when you're in. "
             f"And please don't share it in chat again.")
 
