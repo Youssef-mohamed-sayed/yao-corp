@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Employee Portal{% endblock %}
+{% block body %}
+<div class="login">
+  <h1>Employee Portal</h1>
+  <p class="sm" style="color:#9a9a9a;font-size:12px">Sign in with your YaoCorp account.</p>
+  {% if err %}<p class="err">{{ err }}</p>{% endif %}
+  <form method="post" action="/portal">
+    <label>Username</label><input name="u" autofocus autocomplete="off">
+    <label>Password</label><input name="p" type="password">
+    <button>Sign in</button>
+  </form>
+</div>
+{% endblock %}

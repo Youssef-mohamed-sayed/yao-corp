@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Team{% endblock %}
+{% block body %}
+<section>
+  <div class="label">// Team</div>
+  <h2>Our leadership</h2>
+  <p class="sub">The people behind YaoCorp.</p>
+  <div class="grid">
+    {% for initial, name, role, bio in team %}
+    <div class="box"><div class="avatar">{{ initial }}</div><h3>{{ name }}</h3><p><b>{{ role }}</b><br>{{ bio }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

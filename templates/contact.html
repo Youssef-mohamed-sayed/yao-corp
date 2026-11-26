@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Contact{% endblock %}
+{% block body %}
+<section>
+  <div class="label">// Contact</div>
+  <h2>Contact us</h2>
+  <p class="sub">We usually reply within one business day.</p>
+  <div class="login" style="margin:0">
+    {% if sent %}<p class="sm">Thanks! We received your message.</p>{% endif %}
+    <form method="post" action="/contact">
+      <label>Name</label><input name="n">
+      <label>Email</label><input name="e">
+      <label>Message</label><textarea name="m" rows="4"></textarea>
+      <button>Send message</button>
+    </form>
+  </div>
+  <p style="margin-top:24px">Email: hello@yaocorp.example<br>Phone: +20 100 000 0000<br>Address: 14 Nile Street, Cairo, Egypt</p>
+</section>
+{% endblock %}

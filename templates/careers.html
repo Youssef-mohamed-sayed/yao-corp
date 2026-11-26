@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Careers{% endblock %}
+{% block body %}
+<section>
+  <div class="label">// Careers</div>
+  <h2>Open positions</h2>
+  <p class="sub">Come build with us.</p>
+  <div class="grid" style="display:block">
+    {% for title, place in jobs %}
+    <div class="job"><div><h3>{{ title }}</h3><p>{{ place }}</p></div><a href="/contact">APPLY &rarr;</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -2,16 +2,19 @@
 
 Difficulty: Easy. Category: Web / password guessing. One flag.
 
-## Run
-    docker compose up -d --build        # http://localhost:8080
-    # or without Docker:
-    python3 app.py                      # PORT env to change the port
+## Structure
+    api/index.py        Flask app (Vercel serverless entry)
+    templates/          Jinja templates + style.css + logo.svg
+    vercel.json         routes everything to api/index.py
+    requirements.txt    Flask
+    wordlist.txt        optional wordlist for players
+    WRITEUP.md          solution (admin only, remove before sharing)
 
-## Files
-- app.py: the whole web app (stdlib only)
-- flag.txt: the flag (replace before publishing)
-- wordlist.txt: optional wordlist you can give players
-- WRITEUP.md: solution (admin only, do not publish)
+## Run locally
+    pip install -r requirements.txt
+    python api/index.py          # http://localhost:8080
 
-## Reset
-Sessions live in memory. Restart the container to clear them.
+## Deploy on Vercel
+1. Push this repo to GitHub, import it in Vercel (Framework: Other).
+2. Add environment variables: FLAG and SECRET_KEY (see .env.example).
+3. Deploy.

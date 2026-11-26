@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<title>{% block title %}YaoCorp{% endblock %} | YaoCorp</title>
+<style>{% include 'style.css' %}</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">{% include 'logo.svg' %}YAOCORP</a>
+  <div class="links">
+    {% for href, label in [('/', 'Home'), ('/about', 'About'), ('/services', 'Services'), ('/team', 'Team'), ('/careers', 'Careers'), ('/contact', 'Contact')] %}
+      <a href="{{ href }}"{% if active == href %} class="on"{% endif %}>{{ label }}</a>
+    {% endfor %}
+    <a class="btn red" href="/portal">Employee Portal</a>
+  </div>
+</nav>
+{% block body %}{% endblock %}
+<div class="strip">{% for i in range(4) %}<span>YAOCORP</span><span>物流</span><span>云</span><span>自动</span>{% endfor %}</div>
+<footer>
+  <span>&copy; 2024 YAOCORP LTD. ALL RIGHTS RESERVED.</span>
+  <span><a href="/about">ABOUT</a><a href="/contact">CONTACT</a><a href="/portal">EMPLOYEE PORTAL</a></span>
+</footer>
+</body>
+</html>

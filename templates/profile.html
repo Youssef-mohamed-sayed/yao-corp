@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Profile{% endblock %}
+{% block body %}
+<section>
+  <div class="label">// Employee Portal</div>
+  <h2>Welcome, {{ name }}</h2>
+  <p class="sub">{{ role }}</p>
+  <div class="box" style="border:2px solid #fff;max-width:560px">
+    <h3>My profile</h3>
+    <ul>{% for b in bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  {% if is_rmdn %}<p style="margin-top:24px"><a class="cta" href="/exec" style="margin:0">Open Executive Portal &rarr;</a></p>{% endif %}
+  <p style="margin-top:24px"><a href="/logout">LOGOUT</a></p>
+</section>
+{% endblock %}
