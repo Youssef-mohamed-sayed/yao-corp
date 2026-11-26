@@ -9,6 +9,7 @@ Vulnerability classes (all intentional, all sandboxed):
   - unaudited account provisioning (persistence)
 """
 import csv
+import hashlib
 import hmac
 import json
 import os
@@ -22,11 +23,11 @@ from flask import (Flask, Response, abort, jsonify, redirect, render_template,
 
 BASE = Path(__file__).resolve().parent.parent
 app = Flask(__name__, template_folder=str(BASE / "templates"))
-app.secret_key = os.environ.get("SECRET_KEY", "yaocorp-dev-secret-change-me")
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 app.url_map.strict_slashes = False
 
-FLAG = os.environ.get("FLAG", "YAO{0s1nt_t0_r00t_4nd_b4ck_4g41n}")
+FLAG = os.environ.get("FLAG", "YAO{set_the_FLAG_env_var}")
+app.secret_key = os.environ.get("SECRET_KEY") or hashlib.sha256(("yc-" + FLAG + "-key").encode()).hexdigest()
 
 ADMIN_DIR = BASE / "internal" / "admin-secure"
 ROLE_RANK = {"helpdesk": 1, "admin": 2, "root": 3}
@@ -40,36 +41,19 @@ SEED_ACCOUNTS = {
 }
 RMDN_GUAI_PASSWORD = SEED_ACCOUNTS["guai"][0]
 
-# Accounts created through the persistence feature. Kept in memory and mirrored
-# to a temp file so it survives a dev-server reload. On serverless hosts it may
-# reset between cold starts; that is expected for a training box.
-_EXTRA_FILE = Path(tempfile.gettempdir()) / "yaocorp_ctf_accounts.json"
-EXTRA_ACCOUNTS = {}
-
-
-def _load_extra():
-    global EXTRA_ACCOUNTS
-    try:
-        EXTRA_ACCOUNTS = json.loads(_EXTRA_FILE.read_text())
-    except Exception:
-        pass
-
-
-def _save_extra():
-    try:
-        _EXTRA_FILE.write_text(json.dumps(EXTRA_ACCOUNTS))
-    except Exception:
-        pass
+# Accounts created through the persistence feature live in the player's own signed
+# session cookie, so they survive serverless instances and each player has their own.
+def _extra():
+    return session.get("extra", {})
 
 
 def get_account(username):
-    _load_extra()
     username = (username or "").strip().lower()
     if username in SEED_ACCOUNTS:
         pw, name, title, role = SEED_ACCOUNTS[username]
         return {"user": username, "pw": pw, "name": name, "title": title, "role": role}
-    if username in EXTRA_ACCOUNTS:
-        a = EXTRA_ACCOUNTS[username]
+    if username in _extra():
+        a = _extra()[username]
         return {"user": username, **a}
     return None
 
@@ -221,7 +205,9 @@ def internal_login():
     if request.method == "POST":
         a = check_login(request.form.get("u", ""), request.form.get("p", ""))
         if a:
+            keep = session.get("extra", {})
             session.clear()
+            session["extra"] = keep
             session["iu"] = a["user"]
             return redirect(url_for("admin_dash"))
         err = "Access denied"
@@ -230,7 +216,9 @@ def internal_login():
 
 @app.get("/internal/logout")
 def internal_logout():
+    keep = session.get("extra", {})
     session.clear()
+    session["extra"] = keep
     return redirect(url_for("internal_login"))
 
 
@@ -317,7 +305,9 @@ def rmdn_reply(st, msg):
 @app.get("/internal/admin-secure/helpdesk")
 @need("helpdesk")
 def helpdesk(me):
-    hist = session.get("chat", [])
+    session.pop("chat", None)
+    session.pop("npc", None)
+    hist = []
     return render_template("ihelpdesk.html", me=me, rank=ROLE_RANK[me["role"]], hist=hist)
 
 
@@ -400,12 +390,11 @@ def new_account(me):
         elif get_account(u):
             err = "That username already exists."
         else:
-            _load_extra()
-            EXTRA_ACCOUNTS[u] = {"pw": p, "name": n, "title": t, "role": "root", "created_by": me["user"]}
-            _save_extra()
+            ex = dict(_extra())
+            ex[u] = {"pw": p, "name": n, "title": t, "role": "root", "created_by": me["user"]}
+            session["extra"] = ex
             msg = f"Account '{u}' provisioned with role: root."
-    _load_extra()
-    return render_template("iaccounts.html", me=me, rank=3, msg=msg, err=err, extra=EXTRA_ACCOUNTS)
+    return render_template("iaccounts.html", me=me, rank=3, msg=msg, err=err, extra=_extra())
 
 
 @app.errorhandler(404)

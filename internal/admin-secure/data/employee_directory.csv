@@ -1,7 +1,5 @@
 id,full_name,handle,title,email,phone,home_address,national_id,salary_usd
-1001,Oni Karim (fictional),oni,Infrastructure Lead,oni@yaocorp.example,+20 100 555 0101,"12 Papyrus St, Cairo (fake)",FAKE-ID-100001,4200
-1002,Guai Hassan (fictional),guai,Systems Lead,guai@yaocorp.example,+20 100 555 0102,"7 Lotus Ave, Giza (fake)",FAKE-ID-100002,3800
-1003,Ramadan Adel (fictional),rmdn,IT Admin,rmdn@yaocorp.example,+20 100 555 0103,"3 Delta Rd, Cairo (fake)",FAKE-ID-100003,2600
+1001,Mohamed Saady (fictional),oni,Infrastructure Lead,oni@yaocorp.example,+20 100 555 0101,"12 Papyrus St, Cairo (fake)",FAKE-ID-100001,4200
+1002,Osame Ali (fictional),guai,Systems Lead,guai@yaocorp.example,+20 100 555 0102,"7 Lotus Ave, Giza (fake)",FAKE-ID-100002,3800
+1003,Mohamed Ramadan (fictional),rmdn,IT Admin,rmdn@yaocorp.example,+20 100 555 0103,"3 Delta Rd, Cairo (fake)",FAKE-ID-100003,2600
 1004,Mostafa Mahmoud (fictional),sasa,Help Desk,sasa@yaocorp.example,+20 100 555 0104,"21 Nile Corniche, Cairo (fake)",FAKE-ID-100004,1200
-1005,Layla Samir (fictional),layla,Logistics Coordinator,layla@yaocorp.example,+20 100 555 0105,"9 Palm St, Alexandria (fake)",FAKE-ID-100005,1500
-1006,Karim Nabil (fictional),knabil,Cloud Engineer,knabil@yaocorp.example,+20 100 555 0106,"44 Garden City Rd, Cairo (fake)",FAKE-ID-100006,2100

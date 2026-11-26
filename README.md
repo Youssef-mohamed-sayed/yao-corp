@@ -11,7 +11,6 @@ Flask app, Vercel-ready. Difficulty: easy to medium. One flag.
     internal/admin-secure/     chatlogs/guai-oni-2024-03.log, data/employee_directory.csv, data/db_credentials.txt
     npc_configs/               rmdn.md, sasa.md, guai.md, oni.md
     report_template.md         player report (redaction rules included)
-    SOLUTION.md                INSTRUCTOR ONLY answer key (delete before deploying)
 
 ## Public surface (what players see)
     /  /about /services /team /careers /contact      company site (/team = employee directory)
@@ -25,7 +24,7 @@ Flask app, Vercel-ready. Difficulty: easy to medium. One flag.
 
 ## Deploy (Vercel)
 Import the repo (Framework: Other), set `FLAG` and `SECRET_KEY` (see `.env.example`), deploy.
-Remove `SOLUTION.md` and `.env` from the deployed repo.
+Keep your answer key (SOLUTION.md) out of the repo.
 
 ## Notes for instructors
 - The NPC (rmdn) is a deterministic rule engine, so no AI key or network is needed and behaviour is identical for every player. `npc_configs/*.md` document the same behaviour and can be used as a system prompt if you prefer an LLM.
