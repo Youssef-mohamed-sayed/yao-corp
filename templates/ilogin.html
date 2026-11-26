@@ -12,6 +12,11 @@
       <label>Password</label><input name="p" type="password">
       <button>Sign in</button>
     </form>
+    <button type="button" id="wl-btn" title="wordlist" aria-label="wordlist" style="background:none;border:1px solid #d10028;color:#d10028;width:38px;height:38px;margin:14px auto 0;display:block;cursor:pointer;padding:6px">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M21 12v3"/></svg>
+    </button>
+    <pre id="wl" style="display:none;margin-top:10px;padding:10px;border:1px solid #d10028;background:#0a0a0a;color:#ffea00;font-size:13px;text-align:left">{{ wordlist }}</pre>
+    <script>document.getElementById('wl-btn').onclick=function(){var w=document.getElementById('wl');w.style.display=w.style.display==='none'?'block':'none'}</script>
     <p class="alt">New staff or contractor? <a href="/internal/register">Request access</a></p>
   </div>
 </div>

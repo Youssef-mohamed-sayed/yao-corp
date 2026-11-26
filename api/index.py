@@ -246,7 +246,7 @@ def internal_login():
             session["iu"] = a["user"]
             return redirect(url_for("admin_dash"))
         err = "Access denied"
-    return render_template("ilogin.html", err=err), (401 if err else 200)
+    return render_template("ilogin.html", err=err, wordlist=(Path(__file__).resolve().parent.parent / "wordlist.txt").read_text().strip()), (401 if err else 200)
 
 
 @app.route("/internal/register", methods=["GET", "POST"])
