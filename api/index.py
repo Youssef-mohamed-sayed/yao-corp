@@ -18,7 +18,7 @@ import tempfile
 from functools import wraps
 from pathlib import Path
 
-from flask import (Flask, Response, abort, jsonify, redirect, render_template,
+from flask import (send_from_directory, Flask, Response, abort, jsonify, redirect, render_template,
                    request, session, url_for)
 
 BASE = Path(__file__).resolve().parent.parent
@@ -35,9 +35,9 @@ ROLE_RANK = {"helpdesk": 1, "admin": 2, "root": 3}
 # ---------------------------------------------------------------- accounts
 # username -> (password, display name, title, role)
 SEED_ACCOUNTS = {
-    "sasa": ("mostafamahmoud2005", "sasa", "Help Desk", "helpdesk"),
-    "guai": ("Gu41@Y40c0rp!77", "0x9 guai", "Systems Lead", "admin"),
-    "oni":  ("0n1-Sh4d0w!2024", "oni", "Infrastructure Lead", "root"),
+    "sasa": ("mostafamahmoud2005", "0x6 M4st3r", "Help Desk", "helpdesk"),
+    "guai": ("Gu41@Y40c0rp!77", "0x9 G4u1", "Systems Lead", "admin"),
+    "oni":  ("0n1-Sh4d0w!2024", "0xA 0n1", "Infrastructure Lead", "root"),
 }
 RMDN_GUAI_PASSWORD = SEED_ACCOUNTS["guai"][0]
 
@@ -86,12 +86,31 @@ def need(role):
 
 
 # ------------------------------------------------------------ public site
+CN_ROLE = {"oni": "领袖", "guai": "副手", "rmdn": "傅", "sasa": "师傅"}
+BADGES = {
+    "oni":  ("/brand/oni-0n1.png",  "鬼",   "0xA 0n1",  "Zaady"),
+    "guai": ("/brand/oni-g4u1.png", "怪",   "0x9 G4u1", "guai"),
+    "rmdn": ("/brand/rank-8.png",   "傅",    "0x8 Fu",    "rmdn"),
+    "sasa": ("/brand/rank-6.png",   "师傅",  "0x6 M4st3r", "sasa"),
+}
+
+
+@app.context_processor
+def _badges():
+    return {"BADGES": BADGES, "CN_ROLE": CN_ROLE}
+
+
+@app.get("/brand/<path:name>")
+def brand_file(name):
+    return send_from_directory(BASE / "public" / "brand", name)
+
+
 STAFF = [
     # initial, display name, title, bio, online handle
-    ("O", "oni", "Infrastructure Lead", "Runs the servers and the bills. Root on everything.", None),
-    ("G", "0x9 guai", "Systems Lead", "Holds the keys to our infrastructure. Old friend of oni.", None),
-    ("R", "rmdn", "IT Admin", "Keeps our systems running. Fast fixes, long coffee breaks.", None),
-    ("S", "sasa", "Help Desk", "First line of support for the whole team. Gamer in his spare time.", "7h3kn0w3r"),
+    ("oni", "0xA 0n1", "Infrastructure Lead", "Runs the servers and the bills. Root on everything.", None),
+    ("guai", "0x9 G4u1", "Systems Lead", "Holds the keys to our infrastructure. Old friend of 0n1.", None),
+    ("rmdn", "0x8 Fu", "IT Admin", "Keeps our systems running. Fast fixes, long coffee breaks.", None),
+    ("sasa", "0x6 M4st3r", "Help Desk", "First line of support for the whole team. Gamer in his spare time.", "7h3kn0w3r"),
 ]
 JOBS = [
     ("Logistics Coordinator", "Cairo / Hybrid"),

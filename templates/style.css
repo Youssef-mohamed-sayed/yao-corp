@@ -79,3 +79,27 @@ input:focus,textarea:focus{box-shadow:0 0 0 2px rgba(209,0,40,.35)}
 .okmsg{color:#5dd68a;font-family:'JetBrains Mono',monospace;font-size:13px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ld{display:none}}
+
+/* ---- ranks style (Chakra Petch, yellow titles, red kanji) ---- */
+:root{--yel:#ffea00;--hf:'Chakra Petch','Space Grotesk',sans-serif}
+h1,h2,h3,.brand,.pill,.kanji{font-family:var(--hf)}
+.ttl{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 10px}.ttl i{display:block;width:56px;height:4px;background:var(--red)}
+.ttl h2{margin:0;font-size:38px;letter-spacing:2px;color:var(--yel);text-transform:uppercase}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 20px;margin-top:34px}
+.rk{text-align:center;padding:14px 10px}
+.rkimg{width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 0 14px rgba(209,0,40,.45));transition:transform .3s}
+.rk:hover .rkimg{transform:scale(1.07)}
+.rkk{display:block;color:var(--red);font:700 17px/1.2 'Noto Sans SC','Microsoft YaHei',sans-serif;margin-bottom:2px}
+.rkn{display:block;font:700 22px/1.2 var(--hf);color:#fff;letter-spacing:1px;margin-bottom:8px}
+.rkr{margin:0 0 6px;font:700 13px var(--hf);letter-spacing:2px;text-transform:uppercase;color:var(--yel)}
+.rkb{margin:0 auto;max-width:260px;color:#d8d8d8;font-size:14px}
+.label{color:var(--yel)}
+.box h3{font-family:var(--hf)}
+
+.cnt{text-align:center;margin:0 0 6px;color:var(--red);font:700 20px 'Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:.5em;margin-right:-.5em}
+.rk{position:relative;overflow:hidden}
+.rk:before{content:attr(data-k);position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:900 190px/1 'Noto Sans SC','Microsoft YaHei',sans-serif;color:rgba(209,0,40,.07);white-space:nowrap;z-index:0}
+.rk>*{position:relative;z-index:1}
+.rkc{margin:0 0 8px;color:var(--red);font:700 15px 'Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:.3em}
+.rkn{text-shadow:0 0 18px rgba(209,0,40,.5)}
+.rk{border-top:2px solid var(--red);background:linear-gradient(#0a0003,#000)}
