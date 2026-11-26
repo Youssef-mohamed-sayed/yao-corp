@@ -12,7 +12,7 @@
 <div class="ld" id="ld">{% include 'face.svg' %}<b class="k">妖怪</b><span class="t">YAOCORP</span><i class="bar"></i></div>
 <script>
 (function(){var l=document.getElementById('ld');try{if(sessionStorage.getItem('yc')){l.remove();document.body.classList.add('noload')}else{sessionStorage.setItem('yc','1');setTimeout(function(){l.remove()},2500)}}catch(e){}
-document.addEventListener('submit',function(e){var f=e.target;if(f.tagName==='FORM'&&!f.hasAttribute('data-ajax')){var d=document.createElement('div');d.className='ld go';d.innerHTML=l?l.innerHTML:'';if(!l)return;document.body.appendChild(d)}})})();
+document.addEventListener('submit',function(e){var f=e.target;if(f.tagName==='FORM'&&!e.defaultPrevented&&!f.hasAttribute('data-ajax')){var d=document.createElement('div');d.className='ld go';d.innerHTML=l?l.innerHTML:'';if(!l)return;document.body.appendChild(d)}})})();
 </script>
 {% block nav %}<nav>
   <a class="brand" href="/">{% include 'logo.svg' %}YAOCORP</a>

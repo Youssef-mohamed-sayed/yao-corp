@@ -1,0 +1,26 @@
+diff --git a/templates/base.html b/templates/base.html
+index 96deb23..7ff19e8 100644
+--- a/templates/base.html
++++ b/templates/base.html
+@@ -12,7 +12,7 @@
+ <div class="ld" id="ld">{% include 'face.svg' %}<b class="k">妖怪</b><span class="t">YAOCORP</span><i class="bar"></i></div>
+ <script>
+ (function(){var l=document.getElementById('ld');try{if(sessionStorage.getItem('yc')){l.remove();document.body.classList.add('noload')}else{sessionStorage.setItem('yc','1');setTimeout(function(){l.remove()},2500)}}catch(e){}
+-document.addEventListener('submit',function(e){var f=e.target;if(f.tagName==='FORM'&&!f.hasAttribute('data-ajax')){var d=document.createElement('div');d.className='ld go';d.innerHTML=l?l.innerHTML:'';if(!l)return;document.body.appendChild(d)}})})();
++document.addEventListener('submit',function(e){var f=e.target;if(f.tagName==='FORM'&&!e.defaultPrevented&&!f.hasAttribute('data-ajax')){var d=document.createElement('div');d.className='ld go';d.innerHTML=l?l.innerHTML:'';if(!l)return;document.body.appendChild(d)}})})();
+ </script>
+ {% block nav %}<nav>
+   <a class="brand" href="/">{% include 'logo.svg' %}YAOCORP</a>
+diff --git a/templates/ihelpdesk.html b/templates/ihelpdesk.html
+index 01140a2..b0d8e46 100644
+--- a/templates/ihelpdesk.html
++++ b/templates/ihelpdesk.html
+@@ -9,7 +9,7 @@
+       <div class="msg npc"><b>rmdn</b>IT desk, rmdn. What's broken?</div>
+       {% for who, txt in hist %}<div class="msg {{ 'you' if who=='you' else 'npc' }}"><b>{{ 'you' if who=='you' else 'rmdn' }}</b><span class="t">{{ txt }}</span></div>{% endfor %}
+     </div>
+-    <form class="chatrow" id="f" method="post" action="/internal/admin-secure/helpdesk/send" onsubmit="return window.hdSend ? window.hdSend(event) : true"><input id="m" name="message" maxlength="500" placeholder="Type a message..." autocomplete="off" autofocus><button>Send</button></form>
++    <form class="chatrow" id="f" data-ajax method="post" action="/internal/admin-secure/helpdesk/send" onsubmit="return window.hdSend ? window.hdSend(event) : true"><input id="m" name="message" maxlength="500" placeholder="Type a message..." autocomplete="off" autofocus><button>Send</button></form>
+   </div>
+ </div></div>
+ <script>

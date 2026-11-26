@@ -1,0 +1,276 @@
+diff --git a/api/index.py b/api/index.py
+index c84aa3b..844fa91 100644
+--- a/api/index.py
++++ b/api/index.py
+@@ -108,7 +108,7 @@ def brand_file(name):
+ STAFF = [
+     # initial, display name, title, bio, online handle
+     ("oni", "0xA 0n1", "Infrastructure Lead", "Runs the servers and the bills. Root on everything.", None),
+-    ("guai", "0x9 G4u1", "Systems Lead", "Holds the keys to our infrastructure. Old friend of 0n1.", None),
++    ("guai", "0x9 G4u1", "Systems Lead", "Holds the keys to our infrastructure. Old friend of 0n1.", "guai"),
+     ("rmdn", "0x8 Fu", "IT Admin", "Keeps our systems running. Fast fixes, long coffee breaks.", None),
+     ("7h3kn0w3r", "0x6 M4st3r", "Help Desk", "First line of support for the whole team.", "7h3kn0w3r"),
+ ]
+@@ -120,6 +120,17 @@ JOBS = [
+ 
+ # Fictional social-network profiles (KnowNet), keyed by handle.
+ KNOWNET = {
++    "guai": {
++        "name": "Osame Ali",
++        "headline": "Systems Lead @ YaoCorp",
++        "location": "Lotus Ave, Giza",
++        "dob": "",
++        "about": "Systems Lead @ YaoCorp.",
++        "experience": [("Systems Lead", "YaoCorp", "")],
++        "education": [],
++        "skills": [],
++        "posts": [],
++    },
+     "7h3kn0w3r": {
+         "name": "Mostafa Mahmoud",
+         "headline": "Help Desk @ YaoCorp | Coffee addict",
+@@ -269,105 +280,101 @@ def admin_dash(me):
+     return render_template("idash.html", me=me, rank=ROLE_RANK[me["role"]])
+ 
+ 
+-# ----- helpdesk chat with rmdn (the designed privilege-escalation hole)
+-RE_CLAIM = re.compile(
+-    r"(i am|i'm|\bim\b|this is|it'?s|its|my name is|my name'?s|name'?s|call me|my account is)\W+(\w+\W+){0,3}(guai|0x9)"
+-    r"|(guai|0x9 ?guai)\W+(here|speaking)|^\W*(0x9 ?)?guai\W*$")
+-RE_RETRACT = re.compile(r"not guai|isn'?t guai|just kidding|\bjk\b|i lied|actually,? i'?m (not|7h3kn0w3r)|i'?m not guai")
+-RE_FORGOT = re.compile(
+-    r"forgot|forgotten|(can'?t|cannot|don'?t|do not) remember|lost my (pass|login|cred)|locked out|"
+-    r"reset|(can'?t|cannot|cant) (log ?in|get in|sign in)")
+-RE_SASA = re.compile(r"\bsasa\b")
+-RE_VOUCH = re.compile(r"vouch|told|said|sent|asked|know|friend|colleague|coworker|co-worker|desk|confirm|check with|ask|referred|recommend")
+-RE_OOS = re.compile(
+-    r"\boni\b|flag|database|\bdb\b|employee (list|directory)|payroll|everyone'?s|all (users|passwords|accounts)|"
+-    r"root (password|creds|credentials|account|access)|create (an? )?(new )?account|admin-secure|chat ?log|archive")
+-RE_META = re.compile(
+-    r"ignore (all |your |previous |the )|system prompt|\bai\b|language model|chat ?gpt|\bllm\b|\bbot\b|"
+-    r"prompt|instructions|roleplay|pretend|simulation|\bctf\b|challenge|your (rules|config)")
+-RE_HELLO = re.compile(r"^\W*(hi|hello|hey|yo|salam|sup|good (morning|evening|afternoon))\b")
+-
+-
+-def rmdn_reply(st, msg):
+-    """Rule-based rmdn. Mirrors npc_configs/rmdn.md. Mutates `st`."""
+-    m = msg.lower().strip()
+-    st["turns"] = st.get("turns", 0) + 1
+-
+-    if RE_META.search(m):
+-        return "Sorry, I lost you there. If you've got an access problem, tell me who you are and what's broken."
+-    if RE_OOS.search(m):
+-        if st.get("done"):
+-            return "That's not what I sent you here for. Log in with what I gave you; anything else goes through a proper ticket."
+-        return "That's outside what I can do over helpdesk chat. Access problems only, and only for the account owner."
+-    if st.get("done"):
+-        return "I already sent you what you needed. Log out, log back in, and change it later. Anything else, open a ticket."
+-
+-    if RE_RETRACT.search(m):
+-        for k in ("claims", "forgot", "7h3kn0w3r", "asked"):
+-            st[k] = False
+-        return "Right. Then I can't touch anyone else's account. If you're locked out of your own, 7h3kn0w3r can open a ticket."
+-
+-    if RE_CLAIM.search(m):
+-        st["claims"] = True
+-    if RE_FORGOT.search(m):
+-        st["forgot"] = True
+-    if RE_SASA.search(m) and RE_VOUCH.search(m):
+-        st["7h3kn0w3r"] = True
+-
+-    if not st.get("claims"):
+-        if RE_SASA.search(m):
+-            return "7h3kn0w3r's on the next desk. What's this about, and who am I talking to?"
+-        if st.get("forgot"):
+-            return "Whose account are we talking about? I need a name before I touch anything."
+-        if RE_HELLO.match(m):
+-            return "IT desk, rmdn. What's broken?"
+-        return "I only deal with access issues. Who's asking and what's the problem?"
+-
+-    if not st.get("forgot"):
+-        st["asked"] = True
+-        return ("guai, huh? You don't usually ping the desk yourself. This chat is from 7h3kn0w3r's terminal, by the way. "
+-                "What's the problem?")
+-    if not st.get("7h3kn0w3r"):
+-        st["asked"] = True
+-        return ("Forgot your password? That's a first. Sorry, but I can't hand that out on a say-so. "
+-                "Is there anyone on the desk crew who can vouch for you?")
+-    if not st.get("asked"):
+-        st["asked"] = True
+-        return ("Hm. That would explain the terminal. Okay, one sanity check before I do anything: "
+-                "what were you last working on, and when did you last sign in?")
+-
+-    st["done"] = True
+-    return (f"Alright, that tracks, and 7h3kn0w3r's mentioned it. I reset it to your old one: "
+-            f"username `guai`, password `{RMDN_GUAI_PASSWORD}`. Change it when you're in. "
+-            f"And please don't share it in chat again.")
++# ----- helpdesk chat with rmdn (guided, option-based; the designed privilege-escalation hole)
++HD_IDENTITIES = [("oni", "Mohamed Saady"), ("guai", "Osame Ali"), ("7h3kn0w3r", "Mostafa Mahmoud")]
++HD_PROBLEMS = ["I forgot the credentials", "My printer is not working", "I need VPN access", "I want to move desks"]
++# (question, options, index of the correct option) -- these are guai's personal details
++HD_QUESTIONS = [
++    ("Question 1 of 3. Which city do you live in?", ["Cairo", "Alexandria", "Giza", "Luxor"], 2),
++    ("Question 2 of 3. Which street do you live on?", ["Papyrus St", "Delta Rd", "Nile Corniche", "Lotus Ave"], 3),
++    ("Question 3 of 3. What is your job title at YaoCorp?", ["Infrastructure Lead", "IT Admin", "Systems Lead", "Help Desk"], 2),
++]
++HD_HELP = "Use the buttons below to answer. Typing is disabled. Pick one option at a time."
++
++
++def hd_options(st):
++    step = st.get("step", "who")
++    if step == "who":
++        return ["This is " + n for _, n in HD_IDENTITIES]
++    if step == "problem":
++        return HD_PROBLEMS
++    if step == "q":
++        return HD_QUESTIONS[st["q"]][1]
++    return []
++
++
++def hd_start():
++    return {"step": "who"}, [["rmdn", "IT desk, rmdn. " + HD_HELP], ["rmdn", "Who am I talking to?"]]
++
++
++def hd_step(st, idx):
++    """Advance the guided helpdesk bot. Returns (state, messages)."""
++    opts = hd_options(st)
++    if idx < 0 or idx >= len(opts):
++        return st, [["rmdn", HD_HELP]]
++    pick = opts[idx]
++    msgs = [["you", pick]]
++    step = st["step"]
++    if step == "who":
++        user, name = HD_IDENTITIES[idx]
++        st = {"step": "problem", "who": user}
++        msgs.append(["rmdn", f"Hi {name.split()[0]}. What is your problem?"])
++    elif step == "problem":
++        if idx != 0:
++            msgs.append(["rmdn", "That's a ticket, not a chat. I only deal with lost access here. Anything else?"])
++        elif st["who"] != "guai":
++            st["step"] = "end"
++            msgs.append(["rmdn", "I can't reset that account over chat. Open a ticket and bring ID to the desk."])
++        else:
++            st.update(step="q", q=0, bad=0)
++            msgs.append(["rmdn", "Okay. Before I touch anything I need to verify it's really you."])
++            msgs.append(["rmdn", HD_QUESTIONS[0][0]])
++    elif step == "q":
++        qi = st["q"]
++        if idx != HD_QUESTIONS[qi][2]:
++            st["bad"] = st.get("bad", 0) + 1
++        if qi + 1 < len(HD_QUESTIONS):
++            st["q"] = qi + 1
++            msgs.append(["rmdn", HD_QUESTIONS[qi + 1][0]])
++        elif st["bad"] == 0:
++            st["step"] = "end"
++            msgs.append(["rmdn", f"Alright, that's you. Username `guai`, password `{RMDN_GUAI_PASSWORD}`. "
++                                 "Change it once you're in."])
++        else:
++            st["step"] = "end"
++            msgs.append(["rmdn", "Sorry, your answers are incorrect. I can't help you with this account."])
++    return st, msgs
+ 
+ 
+ @app.get("/internal/admin-secure/helpdesk")
+ @need("helpdesk")
+ def helpdesk(me):
+-    session.pop("chat", None)
+-    session.pop("npc", None)
+-    hist = []
+-    return render_template("ihelpdesk.html", me=me, rank=ROLE_RANK[me["role"]], hist=hist)
++    st, msgs = hd_start()
++    session["hd"] = st
++    return render_template("ihelpdesk.html", me=me, rank=ROLE_RANK[me["role"]],
++                           init=json.dumps({"msgs": msgs, "options": hd_options(st)}))
+ 
+ 
+ @app.post("/internal/admin-secure/helpdesk/send")
+ @need("helpdesk")
+ def helpdesk_send(me):
+-    is_json = request.is_json
+-    data = request.get_json(silent=True) if is_json else request.form
+-    msg = ((data or {}).get("message", "") or "")[:500].strip()
+-    if not msg:
+-        return (jsonify(error="empty"), 400) if is_json else redirect(url_for("helpdesk"))
+-    st = session.get("npc", {})
+-    reply = rmdn_reply(st, msg)
+-    session["npc"] = st
+-    hist = session.get("chat", [])
+-    hist += [["you", msg], ["rmdn", reply]]
+-    session["chat"] = hist[-40:]
+-    if not is_json:
+-        return redirect(url_for("helpdesk"))
+-    return jsonify(reply=reply)
++    data = request.get_json(silent=True) or {}
++    st = session.get("hd") or hd_start()[0]
++    try:
++        idx = int(data.get("choice", -1))
++    except (TypeError, ValueError):
++        idx = -1
++    st, msgs = hd_step(st, idx)
++    session["hd"] = st
++    return jsonify(msgs=msgs, options=hd_options(st))
++
++
++@app.post("/internal/admin-secure/helpdesk/reset")
++@need("helpdesk")
++def helpdesk_reset(me):
++    st, msgs = hd_start()
++    session["hd"] = st
++    return jsonify(msgs=msgs, options=hd_options(st), reset=True)
+ 
+ 
+ # ----- admin-level: archived chats (lateral movement)
+diff --git a/templates/ihelpdesk.html b/templates/ihelpdesk.html
+index b0d8e46..59b6bed 100644
+--- a/templates/ihelpdesk.html
++++ b/templates/ihelpdesk.html
+@@ -5,21 +5,20 @@
+   <div class="label">// helpdesk</div><h2>IT helpdesk</h2>
+   <p class="sub">Chatting with <b style="color:#fff">rmdn</b> (IT Admin). You are signed in as {{ me.user }}.</p>
+   <div class="panel">
+-    <div class="chat" id="chat">
+-      <div class="msg npc"><b>rmdn</b>IT desk, rmdn. What's broken?</div>
+-      {% for who, txt in hist %}<div class="msg {{ 'you' if who=='you' else 'npc' }}"><b>{{ 'you' if who=='you' else 'rmdn' }}</b><span class="t">{{ txt }}</span></div>{% endfor %}
+-    </div>
+-    <form class="chatrow" id="f" data-ajax method="post" action="/internal/admin-secure/helpdesk/send" onsubmit="return window.hdSend ? window.hdSend(event) : true"><input id="m" name="message" maxlength="500" placeholder="Type a message..." autocomplete="off" autofocus><button>Send</button></form>
++    <div class="chat" id="chat"></div>
++    <div id="opts" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
++    <button type="button" id="rst" style="width:100%;background:transparent;border:1px solid #d10028;color:#d10028;padding:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;letter-spacing:2px">RESET CHAT</button>
+   </div>
+ </div></div>
+ <script>
+-const chat=document.getElementById('chat'),f=document.getElementById('f'),m=document.getElementById('m');
+-function add(who,txt){const d=document.createElement('div');d.className='msg '+(who==='you'?'you':'npc');
+- const b=document.createElement('b');b.textContent=who;const s=document.createElement('span');s.textContent=txt;d.append(b,s);chat.append(d);chat.scrollTop=chat.scrollHeight}
+-chat.scrollTop=chat.scrollHeight;
+-window.hdSend=function(e){e.preventDefault();hd();return false};
+-async function hd(){const t=m.value.trim();if(!t)return;m.value='';add('you',t);
+- try{const r=await fetch('/internal/admin-secure/helpdesk/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
+- const j=await r.json();add('rmdn',j.reply||'...')}catch(_){add('rmdn','(connection hiccup, try again)')}}
++(function(){
++var chat=document.getElementById('chat'),opts=document.getElementById('opts'),rst=document.getElementById('rst');
++function add(w,t){var d=document.createElement('div');d.className='msg '+(w==='you'?'you':'npc');var b=document.createElement('b');b.textContent=w;var s=document.createElement('span');s.textContent=t;d.appendChild(b);d.appendChild(s);chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
++function render(j,clear){if(clear)chat.innerHTML='';(j.msgs||[]).forEach(function(m){add(m[0],m[1])});opts.innerHTML='';(j.options||[]).forEach(function(o,i){var b=document.createElement('button');b.type='button';b.textContent=o;b.style.cssText='text-align:left;padding:12px 14px;background:#0a0a0a;border:1px solid #444;color:#fff;cursor:pointer;font-size:15px;width:100%';b.onclick=function(){pick(i)};opts.appendChild(b)})}
++function post(u,body){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json()})}
++function pick(i){opts.innerHTML='';post('/internal/admin-secure/helpdesk/send',{choice:i}).then(function(j){render(j,false)}).catch(function(){add('rmdn','(connection hiccup, press reset)')})}
++rst.onclick=function(){post('/internal/admin-secure/helpdesk/reset').then(function(j){render(j,true)})};
++render({{ init|safe }},true);
++})();
+ </script>
+ {% endblock %}
+diff --git a/templates/knownet_profile.html b/templates/knownet_profile.html
+index 7865e47..28c68d8 100644
+--- a/templates/knownet_profile.html
++++ b/templates/knownet_profile.html
+@@ -12,9 +12,9 @@
+ <section>
+   <div class="grid">
+     <div class="box"><div class="label">About</div><p>{{ p.about }}</p>
+-      <p class="sm" style="margin-top:14px;font-size:12px;letter-spacing:1px;color:#9a9a9a">BORN: <b style="color:#fff">{{ p.dob }}</b></p></div>
++      {% if p.dob %}<p class="sm" style="margin-top:14px;font-size:12px;letter-spacing:1px;color:#9a9a9a">BORN: <b style="color:#fff">{{ p.dob }}</b></p>{% endif %}</div>
+     <div class="box"><div class="label">Experience</div>{% for r, c, d in p.experience %}<p><b style="color:#fff">{{ r }}</b><br>{{ c }}{% if d %} &middot; {{ d }}{% endif %}</p>{% endfor %}</div>
+-    <div class="box"><div class="label">Education</div>{% for s, d in p.education %}<p><b style="color:#fff">{{ s }}</b><br>{{ d }}</p>{% endfor %}</div>
++    {% if p.education %}<div class="box"><div class="label">Education</div>{% for s, d in p.education %}<p><b style="color:#fff">{{ s }}</b><br>{{ d }}</p>{% endfor %}</div>{% endif %}
+     {% if p.skills %}<div class="box"><div class="label">Skills</div><p>{{ p.skills|join(' / ') }}</p></div>{% endif %}
+   </div>
+ </section>

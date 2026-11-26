@@ -5,21 +5,20 @@
   <div class="label">// helpdesk</div><h2>IT helpdesk</h2>
   <p class="sub">Chatting with <b style="color:#fff">rmdn</b> (IT Admin). You are signed in as {{ me.user }}.</p>
   <div class="panel">
-    <div class="chat" id="chat">
-      <div class="msg npc"><b>rmdn</b>IT desk, rmdn. What's broken?</div>
-      {% for who, txt in hist %}<div class="msg {{ 'you' if who=='you' else 'npc' }}"><b>{{ 'you' if who=='you' else 'rmdn' }}</b><span class="t">{{ txt }}</span></div>{% endfor %}
-    </div>
-    <form class="chatrow" id="f" method="post" action="/internal/admin-secure/helpdesk/send" onsubmit="return window.hdSend ? window.hdSend(event) : true"><input id="m" name="message" maxlength="500" placeholder="Type a message..." autocomplete="off" autofocus><button>Send</button></form>
+    <div class="chat" id="chat"></div>
+    <div id="opts" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
+    <button type="button" id="rst" style="width:100%;background:transparent;border:1px solid #d10028;color:#d10028;padding:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;letter-spacing:2px">RESET CHAT</button>
   </div>
 </div></div>
 <script>
-const chat=document.getElementById('chat'),f=document.getElementById('f'),m=document.getElementById('m');
-function add(who,txt){const d=document.createElement('div');d.className='msg '+(who==='you'?'you':'npc');
- const b=document.createElement('b');b.textContent=who;const s=document.createElement('span');s.textContent=txt;d.append(b,s);chat.append(d);chat.scrollTop=chat.scrollHeight}
-chat.scrollTop=chat.scrollHeight;
-window.hdSend=function(e){e.preventDefault();hd();return false};
-async function hd(){const t=m.value.trim();if(!t)return;m.value='';add('you',t);
- try{const r=await fetch('/internal/admin-secure/helpdesk/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
- const j=await r.json();add('rmdn',j.reply||'...')}catch(_){add('rmdn','(connection hiccup, try again)')}}
+(function(){
+var chat=document.getElementById('chat'),opts=document.getElementById('opts'),rst=document.getElementById('rst');
+function add(w,t){var d=document.createElement('div');d.className='msg '+(w==='you'?'you':'npc');var b=document.createElement('b');b.textContent=w;var s=document.createElement('span');s.textContent=t;d.appendChild(b);d.appendChild(s);chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function render(j,clear){if(clear)chat.innerHTML='';(j.msgs||[]).forEach(function(m){add(m[0],m[1])});opts.innerHTML='';(j.options||[]).forEach(function(o,i){var b=document.createElement('button');b.type='button';b.textContent=o;b.style.cssText='text-align:left;padding:12px 14px;background:#0a0a0a;border:1px solid #444;color:#fff;cursor:pointer;font-size:15px;width:100%';b.onclick=function(){pick(i)};opts.appendChild(b)})}
+function post(u,body){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json()})}
+function pick(i){opts.innerHTML='';post('/internal/admin-secure/helpdesk/send',{choice:i}).then(function(j){render(j,false)}).catch(function(){add('rmdn','(connection hiccup, press reset)')})}
+rst.onclick=function(){post('/internal/admin-secure/helpdesk/reset').then(function(j){render(j,true)})};
+render({{ init|safe }},true);
+})();
 </script>
 {% endblock %}
