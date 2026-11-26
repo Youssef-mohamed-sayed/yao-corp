@@ -1,0 +1,10 @@
+services:
+  yao-corp:
+    build: .
+    container_name: yao-corp
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
